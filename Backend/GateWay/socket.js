@@ -151,7 +151,8 @@ console.log("Ride accept emit executed");
             catch (err) {
                 console.log(err);
                 console.error('ride-accepted error:', err.message);
-
+                const captainSocketId=await redis.get(`user_socket:${ride.user}`);
+                io.to(captainSocketId).emit('ride-gone',{rideId, captainId,err.data});
             }
 
         })
