@@ -36,9 +36,9 @@ const {captain}=useContext(captainDataContext);
 
 
 
-    const sendMessage = (eventName, message) => {
+    const sendMessage = (eventName, message,callback) => {
         console.log(`Sending message: ${message} to ${eventName}`);
-        socket.emit(eventName, message);
+        socket.emit(eventName, message,callback);
     }
 
     const receiveMessage = (eventName, message) => {
