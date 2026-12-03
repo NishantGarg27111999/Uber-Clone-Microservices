@@ -19,7 +19,7 @@ function CaptainHome() {
     const { captain, setCaptain } = useContext(captainDataContext);
     const { socket, sendMessage, receiveMessage } = useContext(socketDataContext);
     const [showRedPopUp, setShowRedPopUp] = useState(false);
-    const[content,setContent]=usestate("");
+    const[content,setContent]=useState("");
     const [ride,setRide]=useState({});
     console.log('captainHome: ',ride);
     const MAX_QUEUE_SIZE=10;
