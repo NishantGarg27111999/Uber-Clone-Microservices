@@ -128,7 +128,7 @@ let initializeSocket = (server) => {
                 ride.captain = captainDetails.data;
                 console.log('ride in accect-ride in socket.js ', ride);
 
-                console.log(await redis.get(`user_socket:${ride.user}`));
+                const userSocketId=await redis.get(`user_socket:${ride.user}`);
 
                 console.log("RIDER SOCKET CHECK", {
   userId: ride.user,
