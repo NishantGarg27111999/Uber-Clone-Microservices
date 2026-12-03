@@ -125,8 +125,8 @@ function CaptainHome() {
             console.log(currentRide);
             if(currentRide._id==rideId && captainId!=captain._id){
                 console.log('hahahahaha...');
-                setCurrentRide(null);
                 PanelOpenClose(ridePopUpRef);
+                setCurrentRide(null);
             }
             else{
                 const result=queue.filter((rd)=>{
