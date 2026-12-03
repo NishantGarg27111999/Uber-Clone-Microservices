@@ -64,6 +64,7 @@ function CaptainHome() {
 
     function PanelOpenClose(panelRef) {
         panelRef.current.classList.toggle("translate-y-full");
+        console.log("check: ",panelRef.current.classList.contains('translate-y-full'));
     }
 
 
@@ -123,7 +124,7 @@ function CaptainHome() {
             console.log(captain);
             console.log(rideId);
             console.log(currentRide);
-            if(currentRide._id==rideId && captainId!=captain._id){
+            if(currentRide._id==rideId && captainId==captain._id){
                 console.log('hahahahaha...');
                 PanelOpenClose(ridePopUpRef);
                 setCurrentRide(null);
