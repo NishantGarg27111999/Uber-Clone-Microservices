@@ -130,9 +130,17 @@ let initializeSocket = (server) => {
 
                 console.log(await redis.get(`user_socket:${ride.user}`));
 
+                console.log("RIDER SOCKET CHECK", {
+  userId: ride.user,
+  userSocketId,
+  connected: userSocketId
+    ? io.sockets.sockets.has(userSocketId)
+    : false
+});
+
                 io.to(await redis.get(`user_socket:${ride.user}`)).emit('ride-accepted', ride);
 
-
+console.log("Ride accept emit executed");
                 const acceptCaptainSocketId = await redis.get(`user_socket:${ride.captain._id}`);
                 const acceptCaptainSocket = io.sockets.sockets.get(acceptCaptainSocketId);
                 console.log('acceptSocket: ');
