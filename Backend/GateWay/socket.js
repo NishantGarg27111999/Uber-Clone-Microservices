@@ -153,6 +153,7 @@ console.log("Ride accept emit executed");
                 console.error('ride-accepted error:', err.message);
                 // const captainSocketId=await redis.get(`user_socket:${ride.user}`);
                 // console.log("captianid in catch block: ",captainSocketId);
+                console.log(socket);
                 socket.emit('ride-gone',{rideId, captainId,message: 'This ride has been taken by another captain.'});
             }
 
