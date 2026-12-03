@@ -76,7 +76,7 @@ let initializeSocket = (server) => {
             console.log('deleting:', socket.id);
              console.log('deleting:', userId);
             if (userId) {
-                await redis.del(`user_socket:${userId}`);
+                //await redis.del(`user_socket:${userId}`);
                 await redis.del(`socket_user:${socket.id}`);
             }
         })
