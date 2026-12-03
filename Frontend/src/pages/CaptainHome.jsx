@@ -131,7 +131,7 @@ function CaptainHome() {
                 console.log('hahahahaha...');
                 setContent('Ride accepted by another captain');
             setShowRedPopUp(true);
-            setCaptainLocation(null);
+            
             setTimeout(() => {
                 setShowRedPopUp(false);
             }, 3000);
