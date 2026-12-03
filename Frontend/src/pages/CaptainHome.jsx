@@ -129,6 +129,7 @@ function CaptainHome() {
             if(currentRide._id==rideId && captainId==captain._id){
                 console.log('hahahahaha...');
                 PanelOpenClose(ridePopUpRef);
+                PanelOpenClose(ConfirmRidePopUp);
                 setCurrentRide(null);
             }
             else{
