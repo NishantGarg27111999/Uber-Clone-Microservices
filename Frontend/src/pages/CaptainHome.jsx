@@ -11,14 +11,15 @@ import ConfirmRidePopUp from '../components/ConfirmRidePopUp';
 import { captainDataContext } from '../contexts/CaptainContext';
 import { socketDataContext } from '../contexts/SocketContext';
 import { rideDataContext } from '../contexts/RideContext';
-
+import RedPopUp from '../components/RedPopUp';
 
 
 function CaptainHome() {
     console.log('captain-rerender');
     const { captain, setCaptain } = useContext(captainDataContext);
     const { socket, sendMessage, receiveMessage } = useContext(socketDataContext);
-    
+    const [showRedPopUp, setShowRedPopUp] = useState(false);
+    const[content,setContent]=usestate("");
     const [ride,setRide]=useState({});
     console.log('captainHome: ',ride);
     const MAX_QUEUE_SIZE=10;
@@ -128,6 +129,12 @@ function CaptainHome() {
             console.log(currentRide);
             if(currentRide._id==rideId && captainId==captain._id){
                 console.log('hahahahaha...');
+                setContent('Ride cancelled');
+            setShowRedPopUp(true);
+            setCaptainLocation(null);
+            setTimeout(() => {
+                setShowRedPopUp(false);
+            }, 3000);
                 PanelOpenClose(ridePopUpRef);
                 PanelOpenClose(confirmRidePopUpPanelRef);
                 setCurrentRide(null);
@@ -152,6 +159,7 @@ function CaptainHome() {
 
     return (
         <div className='h-screen relative overflow-y-hidden'>
+            {showRedPopUp && <RedPopUp color='red' content={content} />}
             <div className='fixed top-0 p-2 flex items-center justify-between w-screen'>
                 <img src={uberDriver} alt="driverLogo" className='w-16' />
                 <Link to='/home' className='  bg-white h-10 w-10 rounded-full flex items-center justify-center '>
