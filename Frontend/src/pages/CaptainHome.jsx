@@ -63,8 +63,10 @@ function CaptainHome() {
     },[socket,captain])
 
     function PanelOpenClose(panelRef) {
-        panelRef.current.classList.toggle("translate-y-full");
+        console.log("checkinggggg...");
         console.log("check: ",panelRef.current.classList.contains('translate-y-full'));
+        panelRef.current.classList.toggle("translate-y-full");
+        
     }
 
 
