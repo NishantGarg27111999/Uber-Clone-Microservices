@@ -129,7 +129,7 @@ function CaptainHome() {
             console.log(currentRide);
             if(currentRide._id==rideId && captainId==captain._id){
                 console.log('hahahahaha...');
-                setContent('Ride cancelled');
+                setContent('Ride accepted by another captain');
             setShowRedPopUp(true);
             setCaptainLocation(null);
             setTimeout(() => {
