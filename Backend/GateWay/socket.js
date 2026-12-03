@@ -128,6 +128,8 @@ let initializeSocket = (server) => {
                 ride.captain = captainDetails.data;
                 console.log('ride in accect-ride in socket.js ', ride);
 
+                console.log(redis.get(`user_socket:${ride.user}`));
+
                 io.to(await redis.get(`user_socket:${ride.user}`)).emit('ride-accepted', ride);
 
 
