@@ -14,7 +14,7 @@ function FinishRide({ finishRidePanelRef,ride }) {
     console.log(ride);
     function submitHandler(e){
         e.preventDefault();
-        sendMessage('finish-ride',ride,(response) => {
+        sendMessage('finish-ride',ride, (response) => {
         if (response.success) {
             navigate('/captain-home');
         }
