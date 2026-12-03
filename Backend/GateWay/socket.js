@@ -155,6 +155,7 @@ console.log("Ride accept emit executed");
                 // console.log("captianid in catch block: ",captainSocketId);
                 console.log(socket);
                 socket.emit('ride-gone',{rideId, captainId,message: 'This ride has been taken by another captain.'});
+                return;
             }
 
         })
