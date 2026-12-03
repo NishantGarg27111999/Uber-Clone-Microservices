@@ -149,6 +149,7 @@ console.log("Ride accept emit executed");
                 io.in(`ride_${rideId}`).socketsLeave(`ride_${rideId}`);
             }
             catch (err) {
+                console.log(err);
                 console.error('ride-accepted error:', err.message);
 
             }
