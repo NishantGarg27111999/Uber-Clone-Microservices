@@ -122,7 +122,7 @@ let initializeSocket = (server) => {
                     captainId
                 });
                 console.log('Ride after accept: ');
-                console.log(response.data);
+                console.log('ride-acceptee: ',response.data);
                 const ride = response.data;
                 const captainDetails = await axios.get(`https://uberclone-gateway-service.onrender.com/captains/${captainId}`);
                 ride.captain = captainDetails.data;
