@@ -160,7 +160,7 @@ console.log("Ride accept emit executed");
 
         })
 
-        socket.on('finish-ride', async (ride) => {
+        socket.on('finish-ride', async (ride,callback) => {
             console.log('ride finished');
             console.log(ride);
             try{
@@ -174,9 +174,11 @@ console.log("Ride accept emit executed");
             const userSocketId = await redis.get(`user_socket:${rideRes.user}`);
             console.log('userSocketId: ',userSocketId);
             io.to(userSocketId).emit('ride-finished');
+                callback({ success: true });
             }
             catch(err){
                 console.error(err.message);
+                callback({ success: false });
             }
             
         })
