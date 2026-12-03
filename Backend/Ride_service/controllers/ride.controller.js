@@ -127,7 +127,7 @@ module.exports.acceptRide=async(req,res,next)=>{
 
     try{
         const {rideId, captainId}=req.body;
-        const ride=await rideModel.findOneAndUpdate({ _id: rideId }, { status: 'accepted',captain: captainId },{ new: true }).select('+otp');
+        const ride=await rideModel.findOneAndUpdate({ _id: rideId,status:'pending' }, { status: 'accepted',captain: captainId },{ new: true }).select('+otp');
         if (!ride) return res.status(404).json({ message: 'Ride not found' });
        
         res.status(200).json(ride);
