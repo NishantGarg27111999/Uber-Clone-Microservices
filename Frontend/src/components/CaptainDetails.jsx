@@ -60,7 +60,7 @@ function CaptainDetails(){
                     </div> */}
                     <div className='flex flex-col justify-center items-center'>
                     <FontAwesomeIcon icon={faGaugeSimpleHigh} className='text-xl ' />
-                        <div className='text-lg font-medium'>{distanceToday}</div>
+                        <div className='text-lg font-medium'>{distanceToday.toFixed(2)}</div>
                         <div  className='text-xs '>Kms Distance</div>
                     </div>
                     <div className='flex flex-col justify-center items-center'>
